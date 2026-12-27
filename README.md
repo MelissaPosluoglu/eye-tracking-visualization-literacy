@@ -1,228 +1,216 @@
-# 👁️ Eye-Tracking & Visualization Literacy (Mini-VLAT)
+# Eye-Tracking & Visualization Literacy
 
-This repository contains the analysis code for an eye-tracking study investigating **visualization literacy** using the **Mini-VLAT test**.
+> Investigating how visual attention and gaze behavior relate to
+> visualization comprehension using eye-tracking data.
 
-The project focuses on how visual search behavior (gaze patterns) relates to task performance and visualization literacy.
+![Python](https://img.shields.io/badge/Python-3.11-31756B)
+![Research](https://img.shields.io/badge/Focus-Human--Computer%20Interaction-31756B)
+![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
----
+## Overview
 
-## 📌 Project Overview
+A collaborative research project investigating the relationship between
+visualization literacy, visual search behavior, cognitive workload,
+and task performance.
 
-This study investigates the relationship between:
+The study combines Tobii eye-tracking recordings with the Mini-VLAT
+assessment and Python-based data analysis to explore how participants
+process different forms of data visualization.
 
-- Visualization literacy (Mini-VLAT)
-- Eye-tracking behavior (fixations, saccades, scanpaths)
-- Task performance (accuracy, score)
-- Cognitive load and time pressure
+## Research Questions
 
-Eye-tracking data was recorded using **Tobii eye trackers** and processed using Python-based analysis pipelines.
+- How does visual search behavior relate to visualization literacy?
+- Do participants with different performance scores allocate visual
+  attention differently?
+- How are fixation patterns and AOI transitions associated with
+  task performance?
+- How do participants perceive cognitive workload and time pressure?
 
----
+## Selected Research Visualizations
 
-## 🧠 Research Goals
+### Visualization Comprehension
 
-The main objective is to understand how differences in visualization literacy are reflected in gaze behavior.
+![Visualization comprehension](docs/images/response_accuracy.png)
 
-Key research questions include:
+Correct response rates across different visualization types in Test A.
 
-- Do high- and low-performing participants differ in attention allocation?
-- How does visual search efficiency (TTFF) relate to performance?
-- Are structured scanpaths associated with better performance?
-- How do cognitive load and time pressure influence gaze behavior?
+### Self-Reported Workload
 
----
+![Cognitive workload](docs/images/cognitive_workload.png)
 
-## 📁 Project Structure
+Distribution of valid participant ratings across workload-related
+feedback dimensions in Test A.
 
+## Analysis Workflow
 
-EYETRACKING-VISUALIZATION-LITERACY/
-│
-├── data/
-│ └── testA/
-│ ├── .csv / .tsv (AOI metrics, gaze data, answers)
-│
+```mermaid
+flowchart TD
+    A[Tobii Eye-Tracking Recordings] --> B[Data Preprocessing]
+    B --> C[Task Segmentation]
+    C --> D[Fixation and Saccade Analysis]
+    D --> E[AOI Metric Extraction]
+    E --> F[Statistical Analysis]
+    F --> G[Scientific Visualizations and Reports]
+```
+
+## Core Analysis Methods
+
+| Method | Purpose |
+|---|---|
+| Fixation analysis | Examine visual attention and fixation duration |
+| Saccade analysis | Analyze gaze movements between locations |
+| AOI analysis | Evaluate attention across defined areas of interest |
+| Scanpath analysis | Explore the temporal sequence of gaze movements |
+| Heatmap visualization | Represent spatial fixation density |
+| Correlation analysis | Investigate associations with task performance |
+| Regression analysis | Explore relationships between gaze metrics |
+| Workload analysis | Evaluate self-reported task difficulty and workload |
+
+## Exploratory Results
+
+Selected results reproduced from the existing Test A correlation scripts:
+
+| Metric | Spearman rho | p-value |
+|---|---:|---:|
+| Time to first fixation | -0.110 | 0.24112 |
+| AOI transitions | -0.221 | 0.01753 |
+| Irrelevant fixation ratio | -0.169 | 0.07044 |
+
+These results are exploratory. Multiple measurements from the same
+participants may affect the interpretation of conventional correlation
+significance tests. The associations do not establish causality.
+
+See the [research methodology](docs/methodology.md) for further details.
+
+## Technology Stack
+
+| Technology | Application |
+|---|---|
+| Python | Research software and data processing |
+| Pandas | Tabular data manipulation |
+| NumPy | Numerical computations |
+| SciPy | Statistical analysis |
+| Matplotlib | Scientific visualization |
+| Seaborn | Statistical plotting |
+| Pingouin | Statistical analysis |
+| Pillow | Stimulus-based image processing |
+| ReportLab | PDF report generation |
+| Tobii | Eye-tracking data acquisition |
+
+## Repository Structure
+
+```text
+eye-tracking-visualization-literacy/
+├── data/                 # Research data and stimulus files
+├── docs/
+│   ├── images/           # Selected research visualizations
+│   └── methodology.md    # Research methodology and limitations
+├── results/              # Analysis outputs and reports
 ├── scripts/
-│ └── testA/
-│ ├── AOI_analysis/
-│ ├── fixation_plots
-│ ├── correlation_.py
-│ ├── regression_.py
-│ ├── scanpath_analysis.py
-│ ├── global_statistic_analysis.py
-│ ├── cognitive_load_likert.py
-│ ├── testB/
-│ ├── testC/
-│ └── testD/
-│
-├── results/
-│ └── testA/
-│ ├── plots/
-│ ├── statistics/
-│ └── reports/
-│
+│   ├── testA/            # Test A analysis
+│   ├── testB/            # Test B analysis
+│   ├── testC/            # Test C analysis
+│   ├── testD/            # Test D analysis
+│   └── export_portfolio_figures.py
+├── All_Participants_Visualizations.pdf
+├── requirements.txt
+├── LICENSE
 └── README.md
+```
 
+## Getting Started
 
----
+### Prerequisites
 
-## ⚙️ Setup
+- Python 3.11
+- Git
 
-### Requirements
+### Installation
 
-- Python **3.11**
-- pip
-- virtual environment (recommended)
+Clone the repository:
 
----
+```bash
+git clone https://github.com/MelissaPosluoglu/eye-tracking-visualization-literacy.git
+cd eye-tracking-visualization-literacy
+```
 
-### 1️⃣ Create virtual environment
+Create a virtual environment:
 
 ```bash
 python -m venv .venv
 ```
 
-### 2️⃣ Activate environment
+Activate the environment on Windows:
 
-Windows (PowerShell):
-
-```bash
-.venv\Scripts\Activate.ps1
+```powershell
+.\.venv\Scripts\Activate.ps1
 ```
 
-macOS / Linux:
+Or on macOS and Linux:
 
 ```bash
 source .venv/bin/activate
 ```
 
-### 3️⃣ Install dependencies
+Install the dependencies:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-### ▶️ Running the Analysis
+## Reproducing the Analysis
 
-Navigate to the test condition:
+Run the following commands from the repository root.
+
+### Statistical Analysis
 
 ```bash
-cd scripts/testA
+python scripts/testA/correlation_ttff.py
+python scripts/testA/correlation_transitions.py
+python scripts/testA/correlation_irrelevant_ratio.py
 ```
 
----
-
-## 📊 Core Analyses
-
-### Correlation Analysis
-```bash
-python correlation_irrelevant_ratio.py
-```
+### Generate Research Figures
 
 ```bash
-python correlation_transitions.py
+python scripts/export_portfolio_figures.py
 ```
 
-```bash
-python correlation_ttff.py
-```
+The generated figures are saved in `docs/images/`.
 
-### Regression Analysis
-```bash
-python regression_irrelevant_ratio.py
-```
+Additional fixation, saccade, scanpath, and AOI analysis scripts are
+available in the individual test directories. Some require
+participant-specific configuration and have their own input
+and output paths.
 
-### Fixation & Heatmaps
-```bash
-python fixations_plot.py
-```
+## Verification
 
-```bash
-python fixation_heat.py
-```
+The following checks have been completed using Python 3.11
+on Windows:
 
-### Scanpath Analysis
-```bash
-python scanpath_analysis.py
-```
+- Dependency installation and consistency check
+- Core library import verification
+- Python syntax compilation
+- Execution of three Test A correlation scripts
+- Generation of selected research visualizations
 
-### Global Statistics
-```bash
-python global_statistic_analysis.py
-```
+These checks do not constitute full validation of every analysis script.
 
-### Cognitive Load Analysis
-```bash
-python cognitive_load_likert.py
-```
+## Research Data
 
----
+Research data should only be used and redistributed where authorized
+under the original study's data-sharing permissions.
 
-## 📊 Output
+## Authors
 
-Many Results are automatically saved in:
+This project was developed as a collaborative research project by:
 
-results/testA/
+- Assiele Meragi
+- Melissa Posluoglu
+- Gülsen Uzunoglu
+- Eliana Elshani
+- Jessica Belovs
 
-Including:
+## License
 
-Scatterplots (correlations), 
-Fixation plots, 
-Heatmaps, 
-Statistical summaries, 
-Regression outputs
-
----
-
-### 📄 Data Description
-
-The analysis uses:
-
-Eye-Tracking Data
-- Fixations
-- Saccades
-- TTFF (Time to First Fixation)
-
-AOI-Based Metrics
-- Dwell time
-- Fixation count
-- Irrelevant fixation ratio
-- Transition counts
-
-Performance Data
-- Task scores
-- Accuracy per participant
-
----
-
-## 🧪 Methodology
-
-- Eye-tracking data is segmented using URL Start / URL End events
-- Each fixation is mapped to predefined Areas of Interest (AOIs)
-- Analysis is performed at:
-  - Task level
-  - Participant level
-  - Cross-task level
-
-Key measures:
-
-- TTFF → visual search efficiency
-- Irrelevant fixation ratio → attention allocation
-- Transitions → structural gaze behavior
-- Scanpaths → temporal organization
-
----
-
-## 📈 Notes
-- Data is aggregated across multiple Mini-VLAT tasks
-- Statistical analysis uses Spearman correlations
-- Regression models are exploratory (not causal)
-
----
-
-## 👥 Authors
-
-Assiele Meragi, 
-Melissa Posluoglu, 
-Gülsen Uzunoglu, 
-Eliana Elshani, 
-Jessica Belovs 
+See [LICENSE](LICENSE) for the software license.
