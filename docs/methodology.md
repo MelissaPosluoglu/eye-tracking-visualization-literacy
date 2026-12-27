@@ -139,4 +139,3 @@ associations rather than confirmatory or causal findings.
 This repository originates from a collaborative research project
 
 focused on visualization literacy and eye-tracking analysis.
-
